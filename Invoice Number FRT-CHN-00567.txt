@@ -1,0 +1,15 @@
+file = open("invoice.txt", "r")
+data = file.read()
+file.close()
+
+print("Invoice Data Loaded")
+print(data)
+Invoice Number: FRT-CHN-00567
+Invoice Date: 05-Nov-2025
+Transporter Name: Ramesh Transport Services
+Freight Charges: 32500
+Loading Charge: 1500
+Toll Charges: 2250
+Taxable Value: 36250
+GST: 6525
+Invoice Total: 42775

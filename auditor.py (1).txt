@@ -1,0 +1,80 @@
+invoice = {
+ "invoice_number": "FRT-CHN-00567",
+ "distance_km": 1300,
+ "rate_per_km": 25,
+ "freight_subtotal": 32500,
+ "loading_charge": 1500,
+ "toll_charge": 2250,
+ "taxable_value": 36250,
+ "gst_rate": 0.18,
+ "gst_amount": 6525,
+ "final_total": 42775
+}
+
+print("Running Invoice Audit...\n")
+
+# Freight Check
+expected_freight = invoice["distance_km"] * invoice["rate_per_km"]
+
+if expected_freight == invoice["freight_subtotal"]:
+    print("Freight calculation correct")
+else:
+    print("Freight calculation error")
+
+# Taxable Value Check
+expected_taxable = invoice["freight_subtotal"] + invoice["loading_charge"] + invoice["toll_charge"]
+
+if expected_taxable == invoice["taxable_value"]:
+    print("Taxable value correct")
+else:
+    print("Taxable value error")
+
+# GST Check
+expected_gst = round(invoice["taxable_value"] * invoice["gst_rate"])
+
+if expected_gst == invoice["gst_amount"]:
+    print("GST calculation correct")
+else:
+    print("GST calculation error")
+
+# Final Total Check
+expected_total = invoice["taxable_value"] + invoice["gst_amount"]
+
+if expected_total == invoice["final_total"]:
+    print("Final total correct")
+else:
+    print("Final total error")
+
+print("\nAudit Completed")
+
+print("\n--- Audit Check ---")
+
+freight = 32500
+loading = 1500
+toll = 2250
+
+taxable_value = freight + loading + toll
+print("Calculated Taxable Value:", taxable_value)
+
+gst = taxable_value * 0.18
+print("Calculated GST:", gst)
+
+total = taxable_value + gst
+print("Correct Invoice Total:", total)
+
+if total != 42775:
+    print("Invoice mismatch detected!")
+else:
+    print("Invoice total is correct")
+
+elif "gst" in question:
+    print("GST Amount: 6525")
+
+elif "taxable value" in question:
+    print("Taxable Value: 36250")
+
+elif "loading" in question:
+    print("Loading Charge: 1500")
+
+elif "toll" in question:
+    print("Toll Charges: 2250")
